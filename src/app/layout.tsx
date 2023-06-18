@@ -1,6 +1,7 @@
 import Footer from "@/layouts/Footer";
 import "./globals.css";
 import { Open_Sans } from "next/font/google";
+import NavBar from "@/layouts/NavBar";
 
 const openSans = Open_Sans({subsets: ["latin"]});
 
@@ -12,6 +13,7 @@ export default function RootLayout({
 	return (
 		<html lang="en">
 			<body className={openSans.className}>
+				<NavBar/>
 				{children}
 				<Footer />
 			</body>
