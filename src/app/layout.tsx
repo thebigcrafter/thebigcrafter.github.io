@@ -1,8 +1,8 @@
 import Footer from "@/layouts/Footer";
 import "./globals.css";
-import { Inter } from "next/font/google";
+import { Open_Sans } from "next/font/google";
 
-const inter = Inter({ subsets: ["latin"] });
+const openSans = Open_Sans({subsets: ["latin"]});
 
 export default function RootLayout({
 	children,
@@ -11,7 +11,7 @@ export default function RootLayout({
 }) {
 	return (
 		<html lang="en">
-			<body className={inter.className}>
+			<body className={openSans.className}>
 				{children}
 				<Footer />
 			</body>
