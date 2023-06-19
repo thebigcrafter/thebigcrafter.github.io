@@ -5,7 +5,11 @@ import axios from "axios";
 
 export default async function ({ project }: { project: Project }) {
 	const { data } = await axios.get(
-		`https://api.github.com/repos/thebigcrafter/${project.githubRepoName}/releases/latest`
+		`https://api.github.com/repos/thebigcrafter/${project.githubRepoName}/releases/latest`, {
+			headers: {
+				Authorization: `token ${process.env.GITHUB_TOKEN}`
+			}
+		}
 	);
 
 	return (
