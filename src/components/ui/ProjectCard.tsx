@@ -1,0 +1,44 @@
+"use server";
+
+import Project from "@/types/Project";
+import axios from "axios";
+
+export default async function ({ project }: { project: Project }) {
+	const {data} = await axios.get("https://api.github.com/repos/thebigcrafter/oh-my-pmmp/releases/latest");
+
+	return (
+		<div
+			className="card w-auto bg-neutral text-neutral-content shadow-md"
+			style={{ boxShadow: `0 4px 6px -1px ${project.primaryColor}` }}
+		>
+			<div className="card-body">
+				<h2
+					className="card-title text-2xl font-bold"
+					style={{ color: `${project.primaryColor}` }}
+				>
+					{project.name}{" "}
+					<div className="badge text-white" style={{
+						backgroundColor: `${project.primaryColor}`,
+					}}>{data.tag_name}</div>
+				</h2>
+				<p
+					className="text-lg font-light italic"
+					style={{ color: `${project.primaryColor}` }}
+				>
+					{project.shortDescription}
+				</p>
+				<p>{project.longDescription}</p>
+				<div className="card-actions justify-end">
+					<button
+						className="btn text-white"
+						style={{
+							backgroundColor: `${project.primaryColor}`,
+						}}
+					>
+						Get Started
+					</button>
+				</div>
+			</div>
+		</div>
+	);
+}
