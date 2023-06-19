@@ -1,6 +1,6 @@
 export default interface Project {
 	name: string;
-	githubRepo: string;
+	githubRepoName: string;
 	shortDescription: string;
 	longDescription: string;
 	primaryColor: string;

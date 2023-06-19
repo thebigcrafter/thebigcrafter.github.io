@@ -4,7 +4,9 @@ import Project from "@/types/Project";
 import axios from "axios";
 
 export default async function ({ project }: { project: Project }) {
-	const {data} = await axios.get("https://api.github.com/repos/thebigcrafter/oh-my-pmmp/releases/latest");
+	const { data } = await axios.get(
+		`https://api.github.com/repos/thebigcrafter/${project.githubRepoName}/releases/latest`
+	);
 
 	return (
 		<div
@@ -17,9 +19,16 @@ export default async function ({ project }: { project: Project }) {
 					style={{ color: `${project.primaryColor}` }}
 				>
 					{project.name}{" "}
-					<div className="badge text-white" style={{
-						backgroundColor: `${project.primaryColor}`,
-					}}>{data.tag_name}</div>
+					{data.tag_name ? (
+						<div
+							className="badge text-white"
+							style={{
+								backgroundColor: `${project.primaryColor}`,
+							}}
+						>
+							{data.tag_name}
+						</div>
+					) : null}
 				</h2>
 				<p
 					className="text-lg font-light italic"
