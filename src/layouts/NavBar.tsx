@@ -31,9 +31,6 @@ export default function () {
 							<Link href="/">Home</Link>
 						</li>
 						<li>
-							<Link href="/projects">Projects</Link>
-						</li>
-						<li>
 							<Link href="/blog">Blog</Link>
 						</li>
 					</ul>
@@ -49,11 +46,6 @@ export default function () {
 					<li>
 						<Link href="/">
 							<span className="font-semibold">Home</span>
-						</Link>
-					</li>
-					<li>
-						<Link href="/projects">
-							<span className="font-semibold">Projects</span>
 						</Link>
 					</li>
 					<li>
