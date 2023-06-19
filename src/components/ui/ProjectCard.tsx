@@ -2,13 +2,15 @@
 
 import Project from "@/types/Project";
 import axios from "axios";
+import Link from "next/link";
 
 export default async function ({ project }: { project: Project }) {
 	const { data } = await axios.get(
-		`https://api.github.com/repos/thebigcrafter/${project.githubRepoName}/releases/latest`, {
+		`https://api.github.com/repos/thebigcrafter/${project.githubRepoName}/releases/latest`,
+		{
 			headers: {
-				Authorization: `token ${process.env.GITHUB_TOKEN}`
-			}
+				Authorization: `token ${process.env.GITHUB_TOKEN}`,
+			},
 		}
 	);
 
@@ -42,14 +44,16 @@ export default async function ({ project }: { project: Project }) {
 				</p>
 				<p>{project.longDescription}</p>
 				<div className="card-actions justify-end">
-					<button
-						className="btn text-white"
-						style={{
-							backgroundColor: `${project.primaryColor}`,
-						}}
-					>
-						Get Started
-					</button>
+					<Link href={`/projects/${project.githubRepoName}`}>
+						<button
+							className="btn text-white"
+							style={{
+								backgroundColor: `${project.primaryColor}`,
+							}}
+						>
+							Get Started
+						</button>
+					</Link>
 				</div>
 			</div>
 		</div>

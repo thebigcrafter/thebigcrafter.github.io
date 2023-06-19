@@ -1,3 +1,48 @@
-export default function() {
-	return(<div></div>)
+import GemContainer from "@/components/ui/GemContainer";
+import { faGithub } from "@fortawesome/free-brands-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import Link from "next/link";
+
+export default function () {
+	return (
+		<div className="grid place-items-center">
+			<div className="grid h-96 w-11/12 grid-cols-1 md:grid-cols-2">
+				<div className="grid place-content-center gap-y-3 px-10">
+					<div className="">
+						<p className="my-1 bg-gradient-to-r from-[#8ca6db] to-[#b993d6] bg-clip-text py-2 text-6xl font-extrabold text-transparent">
+							oh-my-pmmp
+						</p>
+						<p className="my-1 text-3xl font-semibold text-white">
+							Next generation plugin manager
+						</p>
+						<p className="my-1 text-xl font-semibold text-base-content">
+							An open source plugin under the GPL-3.0 license that
+							makes your plugin management easier and faster.
+						</p>
+					</div>
+					<div className="flex gap-2">
+						<button className="btn w-24 bg-gradient-to-r from-[#8ca6db] to-[#b993d6] text-white">
+							Install
+						</button>
+						<Link
+							href="https://github.com/thebigcrafter/oh-my-pmmp"
+							target="_blank"
+						>
+							<button className="btn bg-black">
+								<span className="h-6 w-6">
+									<FontAwesomeIcon icon={faGithub} />
+								</span>{" "}
+								View on GitHub
+							</button>
+						</Link>
+					</div>
+				</div>
+				<div className="hidden md:grid md:place-items-center">
+					<div className="h-full w-10/12">
+						<GemContainer />
+					</div>
+				</div>
+			</div>
+		</div>
+	);
 }
