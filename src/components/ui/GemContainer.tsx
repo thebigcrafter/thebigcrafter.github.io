@@ -20,7 +20,7 @@ export default function () {
 					</Center>
 				</mesh>
 			</Suspense>
-			<PerspectiveCamera />
+			<PerspectiveCamera fov={60} />
 			<OrbitControls
 				makeDefault
 				autoRotate
