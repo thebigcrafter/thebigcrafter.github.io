@@ -1,0 +1,17 @@
+[
+	{
+		"icon": "⏳",
+		"title": "Asynchronous",
+		"description": "Ensure that your servers continue to run smoothly during the installation and plugin update process."
+	},
+	{
+		"icon": "📦",
+		"title": "Phar tooling",
+		"description": "Create and extract Phar archive easily."
+	},
+	{
+		"icon": "🔧",
+		"title": "Rich features",
+		"description": "Verify plugin, get plugin information and more."
+	}
+]
