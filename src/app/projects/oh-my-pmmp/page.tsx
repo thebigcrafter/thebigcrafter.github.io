@@ -38,7 +38,8 @@ function Header() {
 						<div className="relative group">
 							<div className="absolute blur group-hover:blur-md duration-200 inset-0 bg-gradient-to-r from-[#8ca6db] to-[#b993d6]"></div>
 							<Link
-								href={""}
+								href="https://github.com/thebigcrafter/oh-my-pmmp/releases/latest"
+								target="_blank"
 								className="relative border-none btn w-full bg-gradient-to-r from-[#8ca6db] to-[#b993d6] text-white lg:w-24"
 							>
 								Install
