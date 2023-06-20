@@ -7,13 +7,13 @@ export default function () {
 			<Header />
 			<div className="grid place-items-center">
 				<div className="h-full w-10/12">
-					<Counter />
-				</div>
-			</div>
-			<div className="grid place-items-center mt-6">
-				<div className="h-full w-10/12">
 					<p className="block text-3xl">Open Source Plugins</p>
 					<ProjectsList />
+				</div>
+			</div>
+			<div className="mb-6 grid place-items-center">
+				<div className="h-full w-10/12">
+					<Counter />
 				</div>
 			</div>
 		</div>

@@ -7,9 +7,11 @@ import { faDiscord, faGithub } from "@fortawesome/free-brands-svg-icons";
 import axios from "axios";
 
 export default async function () {
-	const poggitDownloads: number = await getPoggitDownloads();
-	const githubStars: number = await getGitHubStars();
-	const discordMembers: number = await getDiscordMembers();
+	const [poggitDownloads, githubStars, discordMembers] = await Promise.all([
+		getPoggitDownloads(),
+		getGitHubStars(),
+		getDiscordMembers(),
+	]);
 
 	return (
 		<div className="my-6 grid w-full auto-cols-fr grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
