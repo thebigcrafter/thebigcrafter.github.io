@@ -12,15 +12,14 @@ import {
 
 export default function () {
 	return (
-		<Canvas>
+		<Canvas camera={{fov: 60}}>
 			<Suspense>
-				<mesh scale={1.5}>
+				<mesh scale={1.25}>
 					<Center>
 						<Model />
 					</Center>
 				</mesh>
 			</Suspense>
-			<PerspectiveCamera fov={60} />
 			<OrbitControls
 				makeDefault
 				autoRotate
@@ -28,7 +27,6 @@ export default function () {
 				minPolarAngle={Math.PI / 2}
 				maxPolarAngle={Math.PI / 2}
 			/>
-			<PerspectiveCamera />
 			<ambientLight intensity={0.5} />
 			<Environment preset="city" />
 		</Canvas>
