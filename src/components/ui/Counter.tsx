@@ -53,12 +53,7 @@ async function getGitHubStars(): Promise<number> {
 
 async function getDiscordMembers(): Promise<number> {
 	const { data } = await axios.get(
-		"https://discord.com/api/v10/guilds/1087729577004122112/widget.json",
-		{
-			headers: {
-				Authorization: `Bot ${process.env.DISCORD_BOT_TOKEN}`,
-			},
-		}
+		"https://discord.com/api/v10/guilds/1087729577004122112/widget.json"
 	);
 
 	return data.presence_count;
@@ -69,13 +64,16 @@ async function getPoggitDownloads(): Promise<number> {
 		"https://poggit.pmmp.io/releases.json?fields=repo_name,downloads"
 	);
 
-	let downloadsCount = 0;
-
-	data.forEach((plugin: { repo_name: string; downloads: number }) => {
-		if (plugin.repo_name.split("/")[0] == "thebigcrafter") {
-			downloadsCount += plugin.downloads;
-		}
-	});
+	const downloadsCount = data
+		.filter(
+			(plugin: { repo_name: string }) =>
+				plugin.repo_name.split("/")[0] === "thebigcrafter"
+		)
+		.reduce(
+			(sum: number, { downloads }: { downloads: number }) =>
+				sum + downloads,
+			0
+		);
 
 	return downloadsCount;
 }
