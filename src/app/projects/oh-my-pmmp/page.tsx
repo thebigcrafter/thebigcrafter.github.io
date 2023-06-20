@@ -10,7 +10,7 @@ export default function () {
 	return (
 		<>
 			<Header />
-			<div className="mx-auto w-10/12 my-12">
+			<div className="mx-auto my-12 w-10/12">
 				<FeaturesList features={features as FeatureCardContent[]} />
 			</div>
 		</>
@@ -35,16 +35,19 @@ function Header() {
 						</p>
 					</div>
 					<div className="join-vertical join my-3 gap-3 lg:join-horizontal">
-						<Link
-							href={""}
-							className="btn w-full bg-gradient-to-r from-[#8ca6db] to-[#b993d6] text-white lg:w-24"
-						>
-							Install
-						</Link>
+						<div className="relative group">
+							<div className="absolute blur group-hover:blur-md duration-200 inset-0 bg-gradient-to-r from-[#8ca6db] to-[#b993d6]"></div>
+							<Link
+								href={""}
+								className="relative border-none btn w-full bg-gradient-to-r from-[#8ca6db] to-[#b993d6] text-white lg:w-24"
+							>
+								Install
+							</Link>
+						</div>
 						<Link
 							href="https://github.com/thebigcrafter/oh-my-pmmp"
 							target="_blank"
-							className="btn w-full bg-black lg:w-56"
+							className="btn min-w-min hover:bg-black bg-black lg:w-56"
 						>
 							<span className="h-6 w-6">
 								<FontAwesomeIcon icon={faGithub} />
