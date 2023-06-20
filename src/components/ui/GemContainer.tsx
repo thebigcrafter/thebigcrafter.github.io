@@ -26,6 +26,7 @@ export default function () {
 				enableZoom={false}
 				minPolarAngle={Math.PI / 2}
 				maxPolarAngle={Math.PI / 2}
+				enablePan={false}
 			/>
 			<ambientLight intensity={0.5} />
 			<Environment preset="city" />
