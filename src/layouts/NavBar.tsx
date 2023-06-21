@@ -23,7 +23,7 @@ export default function () {
 					</label>
 					<ul
 						tabIndex={0}
-						className="dropdown-content menu rounded-box menu-sm mt-3 w-52 bg-base-100 p-2 shadow"
+						className="dropdown-content menu rounded-box menu-sm mt-3 w-52 bg-base-200 p-2 shadow"
 					>
 						<li>
 							<Link href="/">Home</Link>
@@ -34,7 +34,7 @@ export default function () {
 					</ul>
 				</div>
 				<Link href="/">
-					<span className="btn-ghost btn text-xl normal-case">
+					<span className="btn-ghost btn text-2xl normal-case">
 						thebigcrafter
 					</span>
 				</Link>
@@ -43,12 +43,12 @@ export default function () {
 				<ul className="menu menu-horizontal px-1">
 					<li>
 						<Link href="/">
-							<span className="font-semibold">Home</span>
+							<span className="text-lg font-semibold">Home</span>
 						</Link>
 					</li>
 					<li>
 						<Link href="/blog">
-							<span className="font-semibold">Blog</span>
+							<span className="text-lg font-semibold">Blog</span>
 						</Link>
 					</li>
 				</ul>
