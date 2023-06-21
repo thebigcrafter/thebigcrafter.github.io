@@ -63,19 +63,13 @@ async function getDiscordMembers(): Promise<number> {
 
 async function getPoggitDownloads(): Promise<number> {
 	const { data } = await axios.get(
-		"https://poggit.pmmp.io/releases.json?fields=repo_name,downloads"
+		"https://poggit.pmmp.io/plugins.json?repo_owner=thebigcrafter"
 	);
 
-	const downloadsCount = data
-		.filter(
-			(plugin: { repo_name: string }) =>
-				plugin.repo_name.split("/")[0] === "thebigcrafter"
-		)
-		.reduce(
-			(sum: number, { downloads }: { downloads: number }) =>
-				sum + downloads,
-			0
-		);
+	const downloadsCount = data.reduce(
+		(sum: number, { downloads }: { downloads: number }) => sum + downloads,
+		0
+	);
 
 	return downloadsCount;
 }
