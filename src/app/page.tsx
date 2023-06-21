@@ -1,5 +1,6 @@
 import Counter from "@/components/ui/Counter";
-import MemberList from "@/components/ui/MemberList";
+import MembersList from "@/components/ui/MembersList";
+import PartnersList from "@/components/ui/PartnersList";
 import ProjectsList from "@/components/ui/ProjectsList";
 
 export default function () {
@@ -15,7 +16,13 @@ export default function () {
 			<div className="my-12 grid place-items-center">
 				<div className="h-full w-10/12">
 					<p className="block text-3xl">Members</p>
-					<MemberList />
+					<MembersList />
+				</div>
+			</div>
+			<div className="my-12 grid place-items-center">
+				<div className="h-full w-10/12">
+					<p className="block text-3xl">Partners</p>
+					<PartnersList />
 				</div>
 			</div>
 			<div className="mb-6 grid place-items-center">
