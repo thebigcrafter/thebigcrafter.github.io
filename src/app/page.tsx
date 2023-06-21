@@ -25,8 +25,9 @@ export default function () {
 					<PartnersList />
 				</div>
 			</div>
-			<div className="mb-6 grid place-items-center">
+			<div className="my-12 grid place-items-center">
 				<div className="h-full w-10/12">
+					<p className="block text-3xl">Stats</p>
 					<Counter />
 				</div>
 			</div>

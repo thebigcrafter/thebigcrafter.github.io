@@ -5,6 +5,7 @@ import CounterItem from "./CounterItem";
 import { faCube } from "@fortawesome/free-solid-svg-icons";
 import { faDiscord, faGithub } from "@fortawesome/free-brands-svg-icons";
 import axios from "axios";
+import Link from "next/link";
 
 export default async function () {
 	const [poggitDownloads, githubStars, discordMembers] = await Promise.all([
@@ -15,21 +16,30 @@ export default async function () {
 
 	return (
 		<div className="my-6 grid w-full auto-cols-fr grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-			<CounterItem
-				title="Poggit downloads"
-				data={poggitDownloads}
-				icon={<FontAwesomeIcon icon={faCube} />}
-			/>
-			<CounterItem
-				title="GitHub stars"
-				data={githubStars}
-				icon={<FontAwesomeIcon icon={faGithub} />}
-			/>
-			<CounterItem
-				title="Discord members"
-				data={discordMembers}
-				icon={<FontAwesomeIcon icon={faDiscord} />}
-			/>
+			<Link
+				href="https://poggit.pmmp.io/plugins/by/thebigcrafter"
+				target="_tab"
+			>
+				<CounterItem
+					title="Poggit downloads"
+					data={poggitDownloads}
+					icon={<FontAwesomeIcon icon={faCube} />}
+				/>
+			</Link>
+			<Link href="https://github.com/thebigcrafter" target="_blank">
+				<CounterItem
+					title="GitHub stars"
+					data={githubStars}
+					icon={<FontAwesomeIcon icon={faGithub} />}
+				/>
+			</Link>
+			<Link href="/discord" target="_blank">
+				<CounterItem
+					title="Discord members"
+					data={discordMembers}
+					icon={<FontAwesomeIcon icon={faDiscord} />}
+				/>
+			</Link>
 		</div>
 	);
 }

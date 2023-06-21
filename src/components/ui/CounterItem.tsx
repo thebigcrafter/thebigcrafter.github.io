@@ -12,7 +12,7 @@ export default function ({
 	data: number;
 }) {
 	return (
-		<div className="card w-auto bg-neutral text-neutral-content">
+		<div className="card w-auto bg-neutral text-neutral-content hover:cursor-pointer">
 			<div className="card-body">
 				<span className="ml-1 w-6">{icon}</span>
 				<p className="card-title mr-1 text-6xl font-semibold">
