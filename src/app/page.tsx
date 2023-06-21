@@ -1,14 +1,21 @@
 import Counter from "@/components/ui/Counter";
+import MemberList from "@/components/ui/MemberList";
 import ProjectsList from "@/components/ui/ProjectsList";
 
 export default function () {
 	return (
 		<div>
 			<Header />
-			<div className="grid place-items-center">
+			<div className="my-12 grid place-items-center">
 				<div className="h-full w-10/12">
 					<p className="block text-3xl">Open Source Plugins</p>
 					<ProjectsList />
+				</div>
+			</div>
+			<div className="my-12 grid place-items-center">
+				<div className="h-full w-10/12">
+					<p className="block text-3xl">Members</p>
+					<MemberList />
 				</div>
 			</div>
 			<div className="mb-6 grid place-items-center">
