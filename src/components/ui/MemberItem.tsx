@@ -10,7 +10,7 @@ interface Props {
 
 export default function ({ member }: Props) {
 	return (
-		<div className="card w-auto bg-neutral shadow-xl">
+		<div className="card w-auto bg-neutral">
 			<div className="card-body items-center">
 				<div className="avatar">
 					<div className="h-36 w-36 rounded-full">

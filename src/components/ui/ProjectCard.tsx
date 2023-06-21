@@ -17,7 +17,7 @@ export default async function ({ project }: { project: Project }) {
 	return (
 		<div
 			className="card w-auto bg-neutral text-neutral-content"
-			style={{ boxShadow: `0 4px 6px -1px ${project.primaryColor}` }}
+			style={{ border: `2px solid ${project.primaryColor}` }}
 		>
 			<div className="card-body">
 				<h2
