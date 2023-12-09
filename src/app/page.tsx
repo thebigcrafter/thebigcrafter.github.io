@@ -8,19 +8,21 @@ export default function () {
 			<Header />
 			<div className="my-12 grid place-items-center">
 				<div className="h-full w-10/12">
-					<p className="block text-3xl">Open Source Plugins</p>
+					<p className="block text-3xl text-base-content">
+						Open Source Plugins
+					</p>
 					<ProjectList />
 				</div>
 			</div>
 			<div className="my-12 grid place-items-center">
 				<div className="h-full w-10/12">
-					<p className="block text-3xl">Members</p>
+					<p className="block text-3xl text-base-content">Members</p>
 					<MemberList />
 				</div>
 			</div>
 			<div className="my-12 grid place-items-center">
 				<div className="h-full w-10/12">
-					<p className="block text-3xl">Partners</p>
+					<p className="block text-3xl text-base-content">Partners</p>
 					<PartnerList />
 				</div>
 			</div>
