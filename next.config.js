@@ -1,15 +1,4 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {
-	experimental: {
-		serverActions: true,
-	},
-	images: {
-		remotePatterns: [
-			{
-				hostname: "avatars.githubusercontent.com",
-			},
-		],
-	},
-};
+const nextConfig = {}
 
-module.exports = nextConfig;
+module.exports = nextConfig
