@@ -1,3 +1,4 @@
+import Counter from "@/components/ui/Counter";
 import MemberList from "@/components/ui/MemberList";
 import PartnerList from "@/components/ui/PartnerList";
 import ProjectList from "@/components/ui/ProjectList";
@@ -29,6 +30,12 @@ export default async function () {
 				<div className="h-full w-10/12">
 					<p className="block text-3xl text-base-content">Partners</p>
 					<PartnerList partners={partners} />
+				</div>
+			</div>
+			<div className="my-12 grid place-items-center">
+				<div className="h-full w-10/12">
+					<p className="block text-3xl">Stats</p>
+					<Counter />
 				</div>
 			</div>
 		</>
