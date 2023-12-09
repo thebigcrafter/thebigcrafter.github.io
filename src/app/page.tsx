@@ -1,7 +1,15 @@
+import ProjectList from "@/components/ui/ProjectList";
+
 export default function () {
 	return (
 		<>
 			<Header />
+			<div className="my-12 grid place-items-center">
+				<div className="h-full w-10/12">
+					<p className="block text-3xl">Open Source Plugins</p>
+					<ProjectList />
+				</div>
+			</div>
 		</>
 	);
 }
