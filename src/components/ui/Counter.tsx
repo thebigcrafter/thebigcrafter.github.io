@@ -1,5 +1,3 @@
-"use server";
-
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import CounterItem from "./CounterItem";
 import { faCube } from "@fortawesome/free-solid-svg-icons";
@@ -51,7 +49,7 @@ async function getGitHubStars(): Promise<number> {
 			headers: {
 				Authorization: `token ${process.env.GITHUB_TOKEN}`,
 			},
-		}
+		},
 	);
 
 	let starsCount = 0;
@@ -65,7 +63,7 @@ async function getGitHubStars(): Promise<number> {
 
 async function getDiscordMembers(): Promise<number> {
 	const { data } = await axios.get(
-		"https://discord.com/api/v10/guilds/1087729577004122112/widget.json"
+		"https://discord.com/api/v10/guilds/1087729577004122112/widget.json",
 	);
 
 	return data.presence_count;
@@ -73,12 +71,12 @@ async function getDiscordMembers(): Promise<number> {
 
 async function getPoggitDownloads(): Promise<number> {
 	const { data } = await axios.get(
-		"https://poggit.pmmp.io/plugins.json?repo_owner=thebigcrafter"
+		"https://poggit.pmmp.io/plugins.json?repo_owner=thebigcrafter",
 	);
 
 	const downloadsCount = data.reduce(
 		(sum: number, { downloads }: { downloads: number }) => sum + downloads,
-		0
+		0,
 	);
 
 	return downloadsCount;

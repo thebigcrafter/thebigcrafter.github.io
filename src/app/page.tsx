@@ -1,28 +1,35 @@
 import Counter from "@/components/ui/Counter";
-import MembersList from "@/components/ui/MembersList";
-import PartnersList from "@/components/ui/PartnersList";
-import ProjectsList from "@/components/ui/ProjectsList";
+import MemberList from "@/components/ui/MemberList";
+import PartnerList from "@/components/ui/PartnerList";
+import ProjectList from "@/components/ui/ProjectList";
+import prisma from "@/libs/prisma";
 
-export default function () {
+export default async function () {
+	const projects = await prisma.projects.findMany();
+	const members = await prisma.members.findMany();
+	const partners = await prisma.partners.findMany();
+
 	return (
-		<div>
+		<>
 			<Header />
 			<div className="my-12 grid place-items-center">
 				<div className="h-full w-10/12">
-					<p className="block text-3xl">Open Source Plugins</p>
-					<ProjectsList />
+					<p className="block text-3xl text-base-content">
+						Open Source Plugins
+					</p>
+					<ProjectList projects={projects} />
 				</div>
 			</div>
 			<div className="my-12 grid place-items-center">
 				<div className="h-full w-10/12">
-					<p className="block text-3xl">Members</p>
-					<MembersList />
+					<p className="block text-3xl text-base-content">Members</p>
+					<MemberList members={members} />
 				</div>
 			</div>
 			<div className="my-12 grid place-items-center">
 				<div className="h-full w-10/12">
-					<p className="block text-3xl">Partners</p>
-					<PartnersList />
+					<p className="block text-3xl text-base-content">Partners</p>
+					<PartnerList partners={partners} />
 				</div>
 			</div>
 			<div className="my-12 grid place-items-center">
@@ -31,7 +38,7 @@ export default function () {
 					<Counter />
 				</div>
 			</div>
-		</div>
+		</>
 	);
 }
 

@@ -1,9 +1,10 @@
-import Footer from "@/layouts/Footer";
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
-import { Open_Sans } from "next/font/google";
-import NavBar from "@/layouts/NavBar";
+import Footer from "@/layouts/Footer";
+import React from "react";
 
-const openSans = Open_Sans({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"] });
 
 export default function RootLayout({
 	children,
@@ -12,7 +13,7 @@ export default function RootLayout({
 }) {
 	return (
 		<html lang="en">
-			<body className={openSans.className}>
+			<body className={inter.className}>
 				{children}
 				<Footer />
 			</body>
@@ -20,6 +21,6 @@ export default function RootLayout({
 	);
 }
 
-export const metadata = {
+export const metadata: Metadata = {
 	title: "thebigcrafter",
 };

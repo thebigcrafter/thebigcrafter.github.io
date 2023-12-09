@@ -1,5 +1,3 @@
-"use server";
-
 import Project from "@/types/Project";
 import axios from "axios";
 import Link from "next/link";
@@ -11,7 +9,7 @@ export default async function ({ project }: { project: Project }) {
 			headers: {
 				Authorization: `token ${process.env.GITHUB_TOKEN}`,
 			},
-		}
+		},
 	);
 
 	return (
