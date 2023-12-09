@@ -20,6 +20,9 @@ dependencies:
     "@prisma/client":
         specifier: 5.7.0
         version: 5.7.0(prisma@5.7.0)
+    "@vercel/speed-insights":
+        specifier: ^1.0.1
+        version: 1.0.1
     axios:
         specifier: ^1.6.2
         version: 1.6.2
@@ -438,6 +441,14 @@ packages:
                 integrity: sha512-WZLiwShhwLRmeV6zH+GkbOFT6Z6VklCItrDioxUnv+u4Ll+8vKeFySoFyK/0ctcRpOmwAicELfmys1sDc/Rw+A==,
             }
         dev: true
+
+    /@vercel/speed-insights@1.0.1:
+        resolution:
+            {
+                integrity: sha512-cm8KTTsDgS1AbWsgIEZuMoyPUjclzeqJihyLp0tnA21B/x9iTE8hu2S5zM+/DBzihuHxWL1dx9pCWk22ctMFWQ==,
+            }
+        requiresBuild: true
+        dev: false
 
     /ansi-escapes@6.2.0:
         resolution:
