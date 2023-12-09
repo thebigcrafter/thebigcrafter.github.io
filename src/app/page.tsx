@@ -1,8 +1,13 @@
 import MemberList from "@/components/ui/MemberList";
 import PartnerList from "@/components/ui/PartnerList";
 import ProjectList from "@/components/ui/ProjectList";
+import prisma from "@/libs/prisma";
 
-export default function () {
+export default async function () {
+	const projects = await prisma.projects.findMany();
+	const members = await prisma.members.findMany();
+	const partners = await prisma.partners.findMany();
+
 	return (
 		<>
 			<Header />
@@ -11,19 +16,19 @@ export default function () {
 					<p className="block text-3xl text-base-content">
 						Open Source Plugins
 					</p>
-					<ProjectList />
+					<ProjectList projects={projects} />
 				</div>
 			</div>
 			<div className="my-12 grid place-items-center">
 				<div className="h-full w-10/12">
 					<p className="block text-3xl text-base-content">Members</p>
-					<MemberList />
+					<MemberList members={members} />
 				</div>
 			</div>
 			<div className="my-12 grid place-items-center">
 				<div className="h-full w-10/12">
 					<p className="block text-3xl text-base-content">Partners</p>
-					<PartnerList />
+					<PartnerList partners={partners} />
 				</div>
 			</div>
 		</>
