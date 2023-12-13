@@ -16,7 +16,7 @@ export default async function () {
 		<>
 			<Header />
 			<div className="mx-auto my-12 w-10/12">
-				<FeatureList features={features[0].data} />
+				<FeatureList features={features[0].data as any} />
 			</div>
 		</>
 	);
