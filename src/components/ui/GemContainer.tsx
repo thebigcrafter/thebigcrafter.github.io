@@ -2,15 +2,9 @@
 
 import { Canvas } from "@react-three/fiber";
 import { Suspense } from "react";
-import {
-	Center,
-	Environment,
-	OrbitControls,
-	PerspectiveCamera,
-	useGLTF,
-} from "@react-three/drei";
+import { Center, Environment, OrbitControls, useGLTF } from "@react-three/drei";
 
-export default function () {
+export default function GemContainer() {
 	return (
 		<Canvas camera={{ fov: 60 }}>
 			<Suspense>

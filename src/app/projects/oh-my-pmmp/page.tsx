@@ -1,5 +1,7 @@
 import { redirect } from "next/navigation";
 
-export default function () {
+export const dynamic = "force-dynamic";
+
+export default function OhMyPmmpPage() {
 	redirect("https://thebigcrafter.github.io/oh-my-pmmp");
 }

@@ -5,7 +5,7 @@ interface Props {
 	partner: Partner;
 }
 
-export default function ({ partner }: Props) {
+export default function PartnerItem({ partner }: Props) {
 	return (
 		<div className="card w-auto bg-neutral">
 			<div className="h-full w-full">

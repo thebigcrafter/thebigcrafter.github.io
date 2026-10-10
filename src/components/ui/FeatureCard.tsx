@@ -1,6 +1,10 @@
 import FeatureCardContent from "@/types/FeatureCardContent";
 
-export default function ({ feature }: { feature: FeatureCardContent }) {
+export default function FeatureCard({
+	feature,
+}: {
+	feature: FeatureCardContent;
+}) {
 	return (
 		<div className="card w-auto bg-neutral text-neutral-content">
 			<div className="card-body">

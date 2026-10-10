@@ -2,7 +2,7 @@
 
 import CountUp from "react-countup";
 
-export default function ({
+export default function CounterItem({
 	icon,
 	title,
 	data,

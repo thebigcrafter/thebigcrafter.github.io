@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import daisyui from "daisyui";
 
 const config: Config = {
 	content: [
@@ -8,6 +9,6 @@ const config: Config = {
 		"./src/layouts/**/*.{js,ts,jsx,tsx,mdx}",
 	],
 	theme: {},
-	plugins: [require("daisyui")],
+	plugins: [daisyui],
 };
 export default config;

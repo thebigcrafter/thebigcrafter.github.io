@@ -1,12 +1,16 @@
 import Project from "@/types/Project";
 import ProjectCard from "./ProjectCard";
 
-export default async function ({ projects }: { projects: any[] }) {
+export default async function ProjectList({
+	projects,
+}: {
+	projects: Project[];
+}) {
 	return (
 		<div className="my-6 grid w-full auto-cols-fr grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-			{(projects as Project[]).map((proj: Project) => {
-				return <ProjectCard project={proj} key={proj.name} />;
-			})}
+			{projects.map((project) => (
+				<ProjectCard project={project} key={project.name} />
+			))}
 		</div>
 	);
 }

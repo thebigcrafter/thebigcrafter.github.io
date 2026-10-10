@@ -2,7 +2,7 @@ import Project from "@/types/Project";
 import axios from "axios";
 import Link from "next/link";
 
-export default async function ({ project }: { project: Project }) {
+export default async function ProjectCard({ project }: { project: Project }) {
 	const { data } = await axios.get(
 		`https://api.github.com/repos/thebigcrafter/${project.githubRepoName}/releases/latest`,
 		{

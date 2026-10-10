@@ -8,7 +8,7 @@ interface Props {
 	member: Member;
 }
 
-export default function ({ member }: Props) {
+export default function MemberItem({ member }: Props) {
 	return (
 		<div className="card w-auto bg-neutral">
 			<div className="card-body items-center">
@@ -30,7 +30,7 @@ export default function ({ member }: Props) {
 						target="_blank"
 						className="h-auto w-6"
 					>
-						<FontAwesomeIcon icon={faGithub} />
+						<FontAwesomeIcon icon={faGithub} className="" />
 					</Link>
 				</div>
 			</div>

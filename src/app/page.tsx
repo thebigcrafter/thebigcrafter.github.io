@@ -4,7 +4,9 @@ import PartnerList from "@/components/ui/PartnerList";
 import ProjectList from "@/components/ui/ProjectList";
 import prisma from "@/libs/prisma";
 
-export default async function () {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
 	const projects = await prisma.projects.findMany();
 	const members = await prisma.members.findMany();
 	const partners = await prisma.partners.findMany();

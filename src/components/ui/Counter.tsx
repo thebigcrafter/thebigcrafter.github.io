@@ -5,7 +5,11 @@ import { faDiscord, faGithub } from "@fortawesome/free-brands-svg-icons";
 import axios from "axios";
 import Link from "next/link";
 
-export default async function () {
+interface GitHubRepository {
+	stargazers_count: number;
+}
+
+export default async function Counter() {
 	const [poggitDownloads, githubStars, discordMembers] = await Promise.all([
 		getPoggitDownloads(),
 		getGitHubStars(),
@@ -21,21 +25,21 @@ export default async function () {
 				<CounterItem
 					title="Poggit downloads"
 					data={poggitDownloads}
-					icon={<FontAwesomeIcon icon={faCube} />}
+					icon={<FontAwesomeIcon icon={faCube} className="" />}
 				/>
 			</Link>
 			<Link href="https://github.com/thebigcrafter" target="_blank">
 				<CounterItem
 					title="GitHub stars"
 					data={githubStars}
-					icon={<FontAwesomeIcon icon={faGithub} />}
+					icon={<FontAwesomeIcon icon={faGithub} className="" />}
 				/>
 			</Link>
 			<Link href="/discord" target="_blank">
 				<CounterItem
 					title="Discord members"
 					data={discordMembers}
-					icon={<FontAwesomeIcon icon={faDiscord} />}
+					icon={<FontAwesomeIcon icon={faDiscord} className="" />}
 				/>
 			</Link>
 		</div>
@@ -54,7 +58,7 @@ async function getGitHubStars(): Promise<number> {
 
 	let starsCount = 0;
 
-	data.forEach((repo: any) => {
+	data.forEach((repo: GitHubRepository) => {
 		starsCount += repo.stargazers_count;
 	});
 
