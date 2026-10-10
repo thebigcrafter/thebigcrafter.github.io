@@ -6,55 +6,55 @@ partners and community links.
 
 ## Requirements
 
-Use Node.js with pnpm support. Production requires a PostgreSQL database
-configured through DATABASE_URL and DISCORD_INVITE_LINK for the community
-redirect. GITHUB_TOKEN is used when authenticated GitHub API requests are
-needed for live metrics.
+- Node.js with pnpm support.
+- PostgreSQL for the Prisma data source.
+- A `DATABASE_URL` connection string for project, member, partner and feature
+  data.
+- `DISCORD_INVITE_LINK` for the `/discord` redirect.
+- `GITHUB_TOKEN` is optional, but allows authenticated GitHub API requests for
+  live repository metrics.
 
-The home page reads project, member and partner data through Prisma. Project
-and metric cards also use public GitHub and Poggit endpoints.
+The home page reads organization data through Prisma. Project cards and metric
+cards also use public GitHub and Poggit endpoints. The website does not include
+a local database seed or migration workflow, so database provisioning and data
+management remain deployment responsibilities.
 
-## Getting Started
+## Development
 
-Install dependencies with pnpm, then run the development server:
+Install the locked dependencies and start the development server:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install --frozen-lockfile
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). The main page is
+implemented in [`src/app/page.tsx`](src/app/page.tsx); shared UI components
+are under `src/components`.
 
 ## Checks
 
-The repository uses pnpm-lock.yaml as the dependency lockfile. Run the
-following checks before delivery:
+Run the repository checks before delivery:
 
-    pnpm install --frozen-lockfile
-    pnpm lint
-    pnpm exec tsc --noEmit
-    pnpm build
+```bash
+pnpm lint
+pnpm exec tsc --noEmit
+pnpm build
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`pnpm install` runs Prisma Client generation through the existing
+`postinstall` script. Keep `pnpm-lock.yaml` authoritative for dependency
+updates and do not commit local environment files or database credentials.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Deployment
 
-## Learn More
+The application can be deployed to a Next.js-compatible host. Configure the
+required environment variables and PostgreSQL connection in the deployment
+environment, then run the production build and `pnpm start`. This repository
+does not define a GitHub Actions deployment workflow; deployment automation is
+managed by the hosting environment.
 
-To learn more about Next.js, take a look at the following resources:
+## Organization links
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- [thebigcrafter on GitHub](https://github.com/thebigcrafter)
+- [thebigcrafter projects](https://github.com/thebigcrafter?tab=repositories)
