@@ -1,8 +1,22 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# thebigcrafter website
+
+The official thebigcrafter organization website, built with Next.js, React,
+Tailwind CSS and Prisma. It presents the organization's projects, members,
+partners and community links.
+
+## Requirements
+
+Use Node.js with pnpm support. Production requires a PostgreSQL database
+configured through DATABASE_URL and DISCORD_INVITE_LINK for the community
+redirect. GITHUB_TOKEN is used when authenticated GitHub API requests are
+needed for live metrics.
+
+The home page reads project, member and partner data through Prisma. Project
+and metric cards also use public GitHub and Poggit endpoints.
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies with pnpm, then run the development server:
 
 ```bash
 npm run dev
@@ -15,6 +29,16 @@ bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+## Checks
+
+The repository uses pnpm-lock.yaml as the dependency lockfile. Run the
+following checks before delivery:
+
+    pnpm install --frozen-lockfile
+    pnpm lint
+    pnpm exec tsc --noEmit
+    pnpm build
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
