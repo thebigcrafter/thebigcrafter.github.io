@@ -41,7 +41,7 @@
 		"prettier": "3.1.0",
 		"prisma": "6.19.3",
 		"tailwindcss": "^3.3.0",
-		"typescript": "^5"
+		"typescript": "^6"
 	},
 	"lint-staged": {
 		"**/*.{css,js,jsx,json,md,ts,tsx}": "prettier --write --ignore-unknown"
