@@ -37,7 +37,7 @@ dependencies:
     version: 1.20.0
   next:
     specifier: 16.4.0
-    version: 16.4.0(@babel/core@7.29.7)(@types/node@20.10.4)(react-dom@19.3.0)(react@19.3.0)
+    version: 16.4.0(@babel/core@7.29.7)(@types/node@26.6.5)(react-dom@19.3.0)(react@19.3.0)
   react:
     specifier: ^19.3.0
     version: 19.3.0
@@ -56,8 +56,8 @@ devDependencies:
     specifier: ^3.0.0
     version: 3.3.7
   '@types/node':
-    specifier: ^20
-    version: 20.10.4
+    specifier: ^26
+    version: 26.6.5
   '@types/react':
     specifier: ^19.3.0
     version: 19.3.0
@@ -1062,10 +1062,10 @@ packages:
     resolution: {integrity: sha512-dRLjCWHYg4oaA77cxO64oO+7JwCwnIzkZPdrrC71jQmQtlhM556pwKo5bUzqvZndkVbeFLIIi+9TC40JNF5hNQ==}
     dev: true
 
-  /@types/node@20.10.4:
-    resolution: {integrity: sha512-D08YG6rr8X90YB56tSIuBaddy/UXAA9RKJoFvrsnogAum/0pmjkgi4+2nx96A330FmioegBWmEYQ+syqCFaveg==}
+  /@types/node@26.6.5:
+    resolution: {integrity: sha512-uMzsv9stDdofIZBx4UGh4Z9ZgXnGC9seRDscilBcTHAeOFk67MZg/k9bWVfO+bk4qZmG+l52hRnLwUiH2LnJTg==}
     dependencies:
-      undici-types: 5.26.5
+      undici-types: 8.9.0
 
   /@types/offscreencanvas@2019.7.3:
     resolution: {integrity: sha512-ieXiYmgSRXUDeOntE1InxjWyvEelZGP63M+cGuquuRLuIKKT1osnkXjxev9B7d1nXSug5vpunx+gNlbVxMlC9A==}
@@ -1473,7 +1473,7 @@ packages:
       vue-router:
         optional: true
     dependencies:
-      next: 16.4.0(@babel/core@7.29.7)(@types/node@20.10.4)(react-dom@19.3.0)(react@19.3.0)
+      next: 16.4.0(@babel/core@7.29.7)(@types/node@26.6.5)(react-dom@19.3.0)(react@19.3.0)
       react: 19.3.0
     dev: false
 
@@ -3472,7 +3472,7 @@ packages:
     resolution: {integrity: sha512-OWND8ei3VtNC9h7V60qff3SVobHr996CTwgxubgyQYEpg290h9J0buyECNNJexkFm5sOajh5G116RYA1c8ZMSw==}
     dev: true
 
-  /next@16.4.0(@babel/core@7.29.7)(@types/node@20.10.4)(react-dom@19.3.0)(react@19.3.0):
+  /next@16.4.0(@babel/core@7.29.7)(@types/node@26.6.5)(react-dom@19.3.0)(react@19.3.0):
     resolution: {integrity: sha512-N2C+9q89Z/oLrsepSRS4jRMtwmUZAoZuAHU0e9T6+sAB5DdhADmrnOW+zjYijlrYFmVfmQhGVGy9eMFoB7UgKg==}
     engines: {node: '>=20.9.0'}
     hasBin: true
@@ -3510,7 +3510,7 @@ packages:
       '@next/swc-linux-x64-musl': 16.4.0
       '@next/swc-win32-arm64-msvc': 16.4.0
       '@next/swc-win32-x64-msvc': 16.4.0
-      sharp: 0.35.5(@types/node@20.10.4)
+      sharp: 0.35.5(@types/node@26.6.5)
     transitivePeerDependencies:
       - '@babel/core'
       - '@types/node'
@@ -4090,7 +4090,7 @@ packages:
       es-object-atoms: 1.1.2
     dev: true
 
-  /sharp@0.35.5(@types/node@20.10.4):
+  /sharp@0.35.5(@types/node@26.6.5):
     resolution: {integrity: sha512-Ywn4OnzGukp7CDMrp08RQ50YKmuwG47brZgIVPTvBaaAfQlRlygrRqSrxdCiL9M+LlzLBiJ68IR1QqvzHyjC7g==}
     engines: {node: '>=20.9.0'}
     requiresBuild: true
@@ -4101,7 +4101,7 @@ packages:
         optional: true
     dependencies:
       '@img/colour': 1.1.0
-      '@types/node': 20.10.4
+      '@types/node': 26.6.5
       detect-libc: 2.1.2
       semver: 7.8.5
     optionalDependencies:
@@ -4585,8 +4585,8 @@ packages:
       which-boxed-primitive: 1.1.1
     dev: true
 
-  /undici-types@5.26.5:
-    resolution: {integrity: sha512-JlCMO+ehdEIKqlFxk6IfVoAUVmgz7cU7zD/h9XZ0qzeosSHmUJVOzSQvvYSYWXkFXC+IfLKSIffhv0sVZup6pA==}
+  /undici-types@8.9.0:
+    resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
   /unrs-resolver@1.12.2:
     resolution: {integrity: sha512-dmlRxBJJayXjqTwC+JtF1HhJmgf3ftQ3YejFcZrf4+KKtJv0qDsK1pjqaaVjG7wJ5NJ6UVP1OqRMQ71Z4C3rxQ==}
