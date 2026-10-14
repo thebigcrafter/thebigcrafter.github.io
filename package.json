@@ -29,11 +29,12 @@
 	},
 	"devDependencies": {
 		"@eslint/eslintrc": "^3.0.0",
+		"@tailwindcss/postcss": "^4.3.3",
 		"@types/node": "^26",
 		"@types/react": "^19.3.0",
 		"@types/react-dom": "^19.3.0",
 		"autoprefixer": "^10.6.1",
-		"daisyui": "^4.4.19",
+		"daisyui": "^5.7.47",
 		"eslint": "^9.39.5",
 		"eslint-config-next": "16.4.0",
 		"husky": "^8.0.3",
@@ -41,7 +42,7 @@
 		"postcss": "^8",
 		"prettier": "3.9.10",
 		"prisma": "6.19.3",
-		"tailwindcss": "^3.3.0",
+		"tailwindcss": "^4.3.3",
 		"typescript": "^6.0.3"
 	},
 	"lint-staged": {
