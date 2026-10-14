@@ -33,7 +33,7 @@
 		"@types/react": "^19.3.0",
 		"@types/react-dom": "^19.3.0",
 		"autoprefixer": "^10.6.1",
-		"daisyui": "^4.4.19",
+		"daisyui": "^5.7.47",
 		"eslint": "^9.39.5",
 		"eslint-config-next": "16.4.0",
 		"husky": "^8.0.3",
