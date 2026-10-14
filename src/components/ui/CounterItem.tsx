@@ -1,13 +1,14 @@
 "use client";
 
 import CountUp from "react-countup";
+import type { ReactElement } from "react";
 
 export default function CounterItem({
 	icon,
 	title,
 	data,
 }: {
-	icon: JSX.Element;
+	icon: ReactElement;
 	title: string;
 	data: number;
 }) {
