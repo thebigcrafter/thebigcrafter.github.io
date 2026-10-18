@@ -42,8 +42,8 @@ dependencies:
     specifier: ^19.3.0
     version: 19.3.0
   react-countup:
-    specifier: ^6.5.0
-    version: 6.5.0(react@19.3.0)
+    specifier: ^6.5.3
+    version: 6.5.3(react@19.3.0)
   react-dom:
     specifier: ^19.3.0
     version: 19.3.0(react@19.3.0)
@@ -2023,8 +2023,8 @@ packages:
   /convert-source-map@2.0.0:
     resolution: {integrity: sha512-Kvp459HrV2FEJ1CAsi1Ku+MY3kasH19TFykTz2xWmMeq6bk2NU3XXvfJ+Q61m0xktWwt+1HSYf3JZsTms3aRJg==}
 
-  /countup.js@2.8.0:
-    resolution: {integrity: sha512-f7xEhX0awl4NOElHulrl4XRfKoNH3rB+qfNSZZyjSZhaAoUk6elvhH+MNxMmlmuUJ2/QNTWPSA7U4mNtIAKljQ==}
+  /countup.js@2.10.1:
+    resolution: {integrity: sha512-UHW/BsPDgVZfN919D4iu2HPv+jJxZUuaR3EhT0ScFZaD446GiQtkMTgOnOyJXdA2AewdlyUk9UvERlTHTbVpcw==}
     dev: false
 
   /cross-env@7.0.3:
@@ -3903,12 +3903,12 @@ packages:
       defu: 6.1.7
       destr: 2.0.5
 
-  /react-countup@6.5.0(react@19.3.0):
-    resolution: {integrity: sha512-26JFHbUHsHxu8SetkJwWVIUEkaNnrj4P9msxNGC8tS4hGr1bngRzbwtJYOgXD2G/ItjaKJ3JfYKd85sw7qRVeA==}
+  /react-countup@6.5.3(react@19.3.0):
+    resolution: {integrity: sha512-udnqVQitxC7QWADSPDOxVWULkLvKUWrDapn5i53HE4DPRVgs+Y5rr4bo25qEl8jSh+0l2cToJgGMx+clxPM3+w==}
     peerDependencies:
       react: '>= 16.3.0'
     dependencies:
-      countup.js: 2.8.0
+      countup.js: 2.10.1
       react: 19.3.0
     dev: false
 
