@@ -2,11 +2,17 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import CounterItem from "./CounterItem";
 import { faCube } from "@fortawesome/free-solid-svg-icons";
 import { faDiscord, faGithub } from "@fortawesome/free-brands-svg-icons";
-import axios from "axios";
-import Link from "next/link";
 
 interface GitHubRepository {
 	stargazers_count: number;
+}
+
+interface DiscordWidget {
+	presence_count: number;
+}
+
+interface PoggitPlugin {
+	downloads: number;
 }
 
 export default async function Counter() {
@@ -18,70 +24,102 @@ export default async function Counter() {
 
 	return (
 		<div className="my-6 grid w-full auto-cols-fr grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-			<Link
+			<a
 				href="https://poggit.pmmp.io/plugins/by/thebigcrafter"
-				target="_tab"
+				target="_blank"
+				rel="noopener noreferrer"
 			>
 				<CounterItem
 					title="Poggit downloads"
 					data={poggitDownloads}
-					icon={<FontAwesomeIcon icon={faCube} className="" />}
+					icon={<FontAwesomeIcon icon={faCube} />}
 				/>
-			</Link>
-			<Link href="https://github.com/thebigcrafter" target="_blank">
+			</a>
+			<a
+				href="https://github.com/thebigcrafter"
+				target="_blank"
+				rel="noopener noreferrer"
+			>
 				<CounterItem
 					title="GitHub stars"
 					data={githubStars}
-					icon={<FontAwesomeIcon icon={faGithub} className="" />}
+					icon={<FontAwesomeIcon icon={faGithub} />}
 				/>
-			</Link>
-			<Link href="/discord" target="_blank">
+			</a>
+			<a
+				href="https://discord.com/invite/nbrqWj3t"
+				target="_blank"
+				rel="noopener noreferrer"
+			>
 				<CounterItem
 					title="Discord members"
 					data={discordMembers}
-					icon={<FontAwesomeIcon icon={faDiscord} className="" />}
+					icon={<FontAwesomeIcon icon={faDiscord} />}
 				/>
-			</Link>
+			</a>
 		</div>
 	);
 }
 
-async function getGitHubStars(): Promise<number> {
-	const { data } = await axios.get(
-		`https://api.github.com/users/thebigcrafter/repos`,
-		{
-			headers: {
-				Authorization: `token ${process.env.GITHUB_TOKEN}`,
-			},
-		},
+async function getGitHubStars(): Promise<number | null> {
+	const headers = process.env.GITHUB_TOKEN
+		? { Authorization: "Bearer " + process.env.GITHUB_TOKEN }
+		: undefined;
+	const repos = await fetchJson<GitHubRepository[]>(
+		"https://api.github.com/users/thebigcrafter/repos?per_page=100",
+		headers,
 	);
 
-	let starsCount = 0;
+	if (!repos || !Array.isArray(repos)) {
+		return null;
+	}
 
-	data.forEach((repo: GitHubRepository) => {
-		starsCount += repo.stargazers_count;
-	});
-
-	return starsCount;
+	return repos.reduce((total, repo) => total + repo.stargazers_count, 0);
 }
 
-async function getDiscordMembers(): Promise<number> {
-	const { data } = await axios.get(
+async function getDiscordMembers(): Promise<number | null> {
+	const widget = await fetchJson<DiscordWidget>(
 		"https://discord.com/api/v10/guilds/1087729577004122112/widget.json",
 	);
 
-	return data.presence_count;
+	return typeof widget?.presence_count === "number"
+		? widget.presence_count
+		: null;
 }
 
-async function getPoggitDownloads(): Promise<number> {
-	const { data } = await axios.get(
+async function getPoggitDownloads(): Promise<number | null> {
+	const plugins = await fetchJson<PoggitPlugin[]>(
 		"https://poggit.pmmp.io/plugins.json?repo_owner=thebigcrafter",
 	);
 
-	const downloadsCount = data.reduce(
-		(sum: number, { downloads }: { downloads: number }) => sum + downloads,
+	if (!plugins || !Array.isArray(plugins)) {
+		return null;
+	}
+
+	return plugins.reduce(
+		(total, plugin) =>
+			total +
+			(typeof plugin.downloads === "number" ? plugin.downloads : 0),
 		0,
 	);
+}
 
-	return downloadsCount;
+async function fetchJson<T>(
+	url: string,
+	headers?: HeadersInit,
+): Promise<T | null> {
+	try {
+		const response = await fetch(url, {
+			headers,
+			cache: "force-cache",
+		});
+
+		if (!response.ok) {
+			return null;
+		}
+
+		return (await response.json()) as T;
+	} catch {
+		return null;
+	}
 }

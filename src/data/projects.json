@@ -1,0 +1,9 @@
+[
+	{
+		"name": "oh-my-pmmp",
+		"githubRepoName": "oh-my-pmmp",
+		"shortDescription": "Powerful asynchronous plugin management for your PocketMine-MP server",
+		"longDescription": "Asynchronous install, update, uninstall plugin from the official PocketMine-MP plugin repository",
+		"primaryColor": "#bd93f9"
+	}
+]

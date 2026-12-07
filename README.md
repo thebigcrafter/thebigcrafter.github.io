@@ -1,60 +1,43 @@
 # thebigcrafter website
 
-The official thebigcrafter organization website, built with Next.js, React,
-Tailwind CSS and Prisma. It presents the organization's projects, members,
-partners and community links.
+Static organization website for thebigcrafter, built with Next.js, React and Tailwind CSS. The site exports HTML, CSS and JavaScript into the \`out/\` directory and does not need a database or application server at runtime.
 
-## Requirements
+## Content
 
-- Node.js with pnpm support.
-- PostgreSQL for the Prisma data source.
-- A `DATABASE_URL` connection string for project, member, partner and feature
-  data.
-- `DISCORD_INVITE_LINK` for the `/discord` redirect.
-- `GITHUB_TOKEN` is optional, but allows authenticated GitHub API requests for
-  live repository metrics.
+The home page reads its project, member and partner cards from:
 
-The home page reads organization data through Prisma. Project cards and metric
-cards also use public GitHub and Poggit endpoints. The website does not include
-a local database seed or migration workflow, so database provisioning and data
-management remain deployment responsibilities.
+- \`src/data/projects.json\`
+- \`src/data/members.json\`
+- \`src/data/partners.json\`
 
-## Development
+The project and member records were recovered from the Git history before the old PostgreSQL migration. Review and update these snapshots if the team or project details changed after that point. Edit these files to update the site, then deploy again.
 
-Install the locked dependencies and start the development server:
+Project release tags and the Poggit, GitHub and Discord counters are fetched during the build. Their displayed values remain unchanged until the next successful deployment. If a public API is unavailable during a build, the site still builds and shows a dash for that metric or release tag.
 
-```bash
+## Local development
+
+Requirements: Node.js 24 and pnpm 8.15.9.
+
+\`\`\`sh
 pnpm install --frozen-lockfile
 pnpm dev
-```
+\`\`\`
 
-Open [http://localhost:3000](http://localhost:3000). The main page is
-implemented in [`src/app/page.tsx`](src/app/page.tsx); shared UI components
-are under `src/components`.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Checks
+## Static build
 
-Run the repository checks before delivery:
-
-```bash
-pnpm lint
-pnpm exec tsc --noEmit
+\`\`\`sh
+pnpm install --frozen-lockfile
 pnpm build
-```
+\`\`\`
 
-`pnpm install` runs Prisma Client generation through the existing
-`postinstall` script. Keep `pnpm-lock.yaml` authoritative for dependency
-updates and do not commit local environment files or database credentials.
+The static site is written to \`out/\`. Preview it with any static file server.
 
-## Deployment
+## GitHub Pages
 
-The application can be deployed to a Next.js-compatible host. Configure the
-required environment variables and PostgreSQL connection in the deployment
-environment, then run the production build and `pnpm start`. This repository
-does not define a GitHub Actions deployment workflow; deployment automation is
-managed by the hosting environment.
+The workflow in \`.github/workflows/deploy-pages.yml\` builds the site and deploys \`out/\` when changes reach \`main\`. In repository settings, choose **Settings → Pages → Build and deployment → GitHub Actions**.
 
-## Organization links
+For the root organization URL \`https://thebigcrafter.github.io/\`, the repository must be named \`thebigcrafter.github.io\`. The build automatically uses the repository subpath while the repository still has a project name, and switches to the root path after it is renamed.
 
-- [thebigcrafter on GitHub](https://github.com/thebigcrafter)
-- [thebigcrafter projects](https://github.com/thebigcrafter?tab=repositories)
+GitHub Pages requires this repository to be public on the GitHub Free organization plan. No database credentials, GitHub token or Discord invite environment variable is required to build and deploy.

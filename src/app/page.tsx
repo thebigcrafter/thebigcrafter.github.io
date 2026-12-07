@@ -2,15 +2,11 @@ import Counter from "@/components/ui/Counter";
 import MemberList from "@/components/ui/MemberList";
 import PartnerList from "@/components/ui/PartnerList";
 import ProjectList from "@/components/ui/ProjectList";
-import prisma from "@/libs/prisma";
+import members from "@/data/members.json";
+import partners from "@/data/partners.json";
+import projects from "@/data/projects.json";
 
-export const dynamic = "force-dynamic";
-
-export default async function HomePage() {
-	const projects = await prisma.projects.findMany();
-	const members = await prisma.members.findMany();
-	const partners = await prisma.partners.findMany();
-
+export default function HomePage() {
 	return (
 		<>
 			<Header />

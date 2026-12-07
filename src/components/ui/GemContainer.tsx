@@ -4,6 +4,9 @@ import { Canvas } from "@react-three/fiber";
 import { Suspense } from "react";
 import { Center, Environment, OrbitControls, useGLTF } from "@react-three/drei";
 
+const modelPath =
+	(process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/assets/models/gem.glb";
+
 export default function GemContainer() {
 	return (
 		<Canvas camera={{ fov: 60 }}>
@@ -29,9 +32,9 @@ export default function GemContainer() {
 }
 
 function Model() {
-	const { scene } = useGLTF("../assets/models/gem.glb");
+	const { scene } = useGLTF(modelPath);
 
 	return <primitive object={scene} />;
 }
 
-useGLTF.preload("../assets/models/gem.glb");
+useGLTF.preload(modelPath);
