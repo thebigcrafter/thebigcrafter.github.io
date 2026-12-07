@@ -45,6 +45,21 @@
 		"tailwindcss": "^4.3.3",
 		"typescript": "^6.0.3"
 	},
+	"pnpm": {
+		"overrides": {
+			"@babel/runtime": "7.29.17",
+			"brace-expansion@1": "1.1.22",
+			"braces@^3.0.0": "3.0.3",
+			"cross-spawn@^7.0.0": "7.1.2",
+			"deepmerge-ts": "8.0.2",
+			"effect": "3.22.1",
+			"fflate@0.6": "0.6.11",
+			"follow-redirects": "1.16.3",
+			"micromatch@^4.0.0": "4.0.8",
+			"minimatch@^10.0.0": "11.0.10",
+			"picomatch@2": "2.3.2"
+		}
+	},
 	"lint-staged": {
 		"**/*.{css,js,jsx,json,md,ts,tsx}": "prettier --write --ignore-unknown"
 	}
