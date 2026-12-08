@@ -36,7 +36,7 @@
 		"daisyui": "^5.7.47",
 		"eslint": "^9.39.5",
 		"eslint-config-next": "16.5.1",
-		"husky": "^8.0.3",
+		"husky": "^9.1.7",
 		"lint-staged": "^17.6.0",
 		"postcss": "^8.5.34",
 		"prettier": "3.9.10",

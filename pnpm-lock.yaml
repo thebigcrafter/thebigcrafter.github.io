@@ -81,8 +81,8 @@ devDependencies:
     specifier: 16.5.1
     version: 16.5.1(@typescript-eslint/parser@8.71.2)(eslint@9.39.5)(typescript@6.0.3)
   husky:
-    specifier: ^8.0.3
-    version: 8.0.3
+    specifier: ^9.1.7
+    version: 9.1.7
   lint-staged:
     specifier: ^17.6.0
     version: 17.6.0
@@ -2790,9 +2790,9 @@ packages:
     resolution: {integrity: sha512-MsPlx6yVW4Qv4C7mEVou4/gk/5cN2dVxOTnrNjPSmyH2f0Ln+/UkG10Ax1PE6OvrmTVPKgQYozTtBaPOuCzq7A==}
     dev: false
 
-  /husky@8.0.3:
-    resolution: {integrity: sha512-+dQSyqPh4x1hlO1swXBiNb2HzTDN1I2IGLQx1GrBuiqFJfoMrnZWwVmatvSiO+Iz8fBUnf+lekwNo4c2LlXItg==}
-    engines: {node: '>=14'}
+  /husky@9.1.7:
+    resolution: {integrity: sha512-5gs5ytaNjBrh5Ow3zrvdUUY+0VxIuWVL4i9irt6friV+BqdCfmV11CQTWMiBYWHbXhco+J1kHfTOUkePhCDvMA==}
+    engines: {node: '>=18'}
     hasBin: true
     dev: true
 
