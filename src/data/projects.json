@@ -2,8 +2,8 @@
 	{
 		"name": "oh-my-pmmp",
 		"githubRepoName": "oh-my-pmmp",
-		"shortDescription": "Powerful asynchronous plugin management for your PocketMine-MP server",
-		"longDescription": "Asynchronous install, update, uninstall plugin from the official PocketMine-MP plugin repository",
+		"shortDescription": "The final release of an asynchronous PocketMine-MP plugin manager (EOL)",
+		"longDescription": "Manage plugins from the archived Poggit Archive catalog. Version 3.0.0 supports PHP 8.2 and PocketMine-MP 5.0.0–5.44.3.",
 		"primaryColor": "#bd93f9"
 	}
 ]
