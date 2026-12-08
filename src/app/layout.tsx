@@ -22,5 +22,10 @@ export default function RootLayout({
 }
 
 export const metadata: Metadata = {
-	title: "thebigcrafter",
+	title: {
+		default: "Projects | thebigcrafter",
+		template: "%s | thebigcrafter",
+	},
+	description:
+		"Open-source plugins, libraries and tools created by thebigcrafter.",
 };

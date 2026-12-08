@@ -1,4 +1,4 @@
-import Project from "@/types/Project";
+import type Project from "@/types/Project";
 import ProjectCard from "./ProjectCard";
 
 export default async function ProjectList({
